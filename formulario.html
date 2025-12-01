@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Información</title>
+    <style>
+        body {
+            background-color:  AntiqueWhite;
+        }
+        h1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 50px;
+            color:brown;
+            text-align: left;
+        }
+        label{
+            font-size: 18 px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #Datos personales{
+            border: solid 2px black;
+            position: relative;
+            padding-top: 10 px;
+            padding-left: 10 px;
+            margin-bottom: 20 px;
+            border-radius: 10 px;
+        }
+        #datosPersonales::before {
+            content: "Sus datos";
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background-color: AntiqueWhite;
+            padding: 0 5px;
+            font-size: 20px;
+            color: black;
+        }
+        #nombreyapellidos {
+            width: 50%;
+        }
+         input[type="radio"] + label {
+            font-size: 14px;
+       
+        }
+        input[type="radio"] {
+            margin-bottom: 18px;
+        }
+
+         label[for="nivel"] {
+           
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Formulario de Información</h1>
+    <form action="formulario.php" method="POST">
+        <div id="datosPersonales">
+            <label for="nombreyapellidos">Nombre y Apellidos:</label>
+            <input type="text" id="nombreyapellidos" name="nombreyapellidos" maxlength="50" required><br><br>
+
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" value="anónimo" disabled><br><br>
+
+            <label for="contraseña">Contraseña:</label>
+            <input type="password" id="contraseña" name="contraseña" maxlength="8" required><br><br>
+            <label for="nivel">Nivel:</label><br>
+            <input type="radio" id="principiante" name="nivel" value="principiante">
+            <label for="principiante">Principiante</label><br>
+            <input type="radio" id="profesional" name="nivel" value="profesional">
+            <label for="profesional">Profesional</label><br>
+            <input type="radio" id="avanzado" name="nivel" value="avanzado" checked>
+            <label for="avanzado">Avanzado</label><br><br>
+        </div>
+        <label for="nacionalidad">Nacionalidad:</label>
+        <select id="nacionalidad" name="nacionalidad" required>
+            <option value="">Seleccionar nacionalidad</option>
+            <option value="españa">España</option>
+            <option value="argentina">Argentina</option>
+            <option value="mexico">México</option>
+            <option value="colombia">Colombia</option>
+            <option value="chile">Chile</option>
+            <option value="perú">Perú</option>
+            <option value="otro">Otro</option>
+        </select><br><br>
+        <label for="descripcion">Descripción:</label><br>
+        <textarea id="descripcion" name="descripcion" rows="4" cols="50" maxlength="200" required></textarea><br><br>
+        <label>
+            <input type="checkbox" name="deseo"> Declaro haber leído y aceptado las condiciones generales del programa y
+            la normativa sobre proteccion de datos
+        </label><br>
+        <label>
+            <input type="checkbox" name="deseo" checked> Deseo recibir información
+        </label><br><br>
+        <label for="foto">Adjuntar una foto:</label>
+        <input type="file" id="foto" name="foto" accept="image/*"><br><br>
+        <input type="submit" value="Enviar">
+        <input type="button" value="Borrar datos"
+            onclick="document.getElementById('nombreyapellidos').value=''; document.getElementById('usuario').value='anónimo'; document.getElementById('contraseña').value=''; document.getElementById('nacionalidad').selectedIndex=0; document.getElementById('descripcion').value=''; document.querySelectorAll('input[type=radio]').forEach(radio => radio.checked = false); document.querySelectorAll('input[type=checkbox]').forEach(checkbox => checkbox.checked = false);">
+    </form>
+</body>
+</html>
